@@ -1,5 +1,5 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
-import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { NftListParams } from '@/api/contracts';
 import { NftCard, NftCardSkeleton } from '@/components/nft/NftCard';
