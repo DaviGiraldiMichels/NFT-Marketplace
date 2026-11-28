@@ -19,7 +19,7 @@ export function Header() {
   const [searchTerm, setSearchTerm] = useState('');
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
-  const cartCount = cart?.items.reduce((acc, item) => acc + item.quantity, 0) ?? 0;
+  const cartCount = Array.isArray(cart?.items) ? cart.items.reduce((acc, item) => acc + item.quantity, 0) : 0;
   const isMarketFlow =
     location.pathname.startsWith('/nfts') ||
     location.pathname.startsWith('/cart') ||

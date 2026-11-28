@@ -261,7 +261,7 @@ function finalizeConfirmedOrder(db: ReturnType<typeof getDb>, userId: string, or
     const edition = nft?.editions.find((e) => e.id === purchased.editionId);
     if (nft && edition) {
       edition.stock = Math.max(0, edition.stock - purchased.quantity);
-      nft.stock = nft.editions.reduce((sum, e) => sum + e.stock, 0);
+      nft.stock = Array.isArray(nft.editions) ? nft.editions.reduce((sum, e) => sum + e.stock, 0) : 0;
       nft.version += 1;
     }
   }

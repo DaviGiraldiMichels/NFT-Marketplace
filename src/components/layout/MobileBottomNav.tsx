@@ -5,7 +5,7 @@ import { useCart } from '@/queries/useCart';
 export function MobileBottomNav() {
   const location = useLocation();
   const { data: cart } = useCart();
-  const cartCount = cart?.items.reduce((acc, item) => acc + item.quantity, 0) ?? 0;
+  const cartCount = Array.isArray(cart?.items) ? cart.items.reduce((acc, item) => acc + item.quantity, 0) : 0;
 
   return (
     <nav

@@ -13,4 +13,11 @@ export async function startMocks(): Promise<void> {
       url: '/mockServiceWorker.js',
     },
   });
+
+  // Keep the MSW Service Worker active across idle periods in deployed environments
+  if ('serviceWorker' in navigator) {
+    window.setInterval(() => {
+      navigator.serviceWorker.controller?.postMessage('KEEPALIVE_REQUEST');
+    }, 20_000);
+  }
 }

@@ -70,7 +70,25 @@ apiClient.interceptors.request.use((config) => {
 });
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  async (response) => {
+    // If the MSW Service Worker went idle in production (e.g. Vercel) and SPA fallback returned HTML,
+    // wait briefly for the SW to wake and retry the request once.
+    const contentType = String(response.headers?.['content-type'] ?? '');
+    if (
+      typeof response.data === 'string' &&
+      contentType.includes('text/html') &&
+      response.config &&
+      !(response.config as { _swRetried?: boolean })._swRetried
+    ) {
+      (response.config as { _swRetried?: boolean })._swRetried = true;
+      if ('serviceWorker' in navigator) {
+        await navigator.serviceWorker.ready;
+      }
+      await new Promise((r) => setTimeout(r, 150));
+      return apiClient.request(response.config);
+    }
+    return response;
+  },
   (error: AxiosError<ApiErrorResponse>) => {
     if (axios.isCancel(error)) {
       return Promise.reject(error);
