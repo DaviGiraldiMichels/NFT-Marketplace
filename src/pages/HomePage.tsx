@@ -6,6 +6,7 @@ import { NftCard, NftCardSkeleton } from '@/components/nft/NftCard';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { SelectField } from '@/components/ui/select-field';
 import { useNftCatalog } from '@/queries/useCatalog';
 
 const HERO_SLIDES = [
@@ -378,18 +379,18 @@ export function HomePage() {
               </form>
 
               <label className="flex items-center gap-2 text-xs text-[#cfb28c]">
-                <span>Ordenar por:</span>
-                <select
+                <span className="shrink-0">Ordenar por:</span>
+                <SelectField
                   aria-label="Ordenar catálogo"
                   value={search.sort ?? 'recent'}
                   onChange={(e) => updateFilters({ sort: e.target.value as NftListParams['sort'] })}
-                  className="h-9 rounded-[6px] border border-[#3f2319] bg-[#1a100c] px-2.5 text-xs text-[#f5f1eb]"
+                  className="h-9 text-xs"
                 >
                   <option value="recent">Listados recentemente</option>
                   <option value="price_asc">Menor preço</option>
                   <option value="price_desc">Maior preço</option>
                   <option value="popular">Mais populares</option>
-                </select>
+                </SelectField>
               </label>
 
               <Button

@@ -7,6 +7,7 @@ import { ApiClientError } from '@/api/client';
 import { AccountLayout } from '@/components/layout/AccountLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { SelectField } from '@/components/ui/select-field';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useChangePassword, useProfile, useUpdateProfile } from '@/queries/useAccount';
 
@@ -161,16 +162,12 @@ export function ProfilePage() {
                 <label htmlFor="prof-ens" className="mb-1.5 block text-xs text-[#f5f1eb]">
                   Nome ENS <span className="text-[#f87171]">*</span>
                 </label>
-                <div className="flex gap-2">
-                  <select
-                    aria-label="Sufixo ENS"
-                    {...profileForm.register('ensTld')}
-                    className="h-10 rounded-[6px] border border-[#3f2319] bg-[#1a100c] px-2 text-xs text-[#f5f1eb]"
-                  >
+                <div className="grid grid-cols-[96px_1fr] gap-2">
+                  <SelectField aria-label="Sufixo ENS" {...profileForm.register('ensTld')} className="text-xs">
                     <option value=".eth">.eth</option>
                     <option value=".sol">.sol</option>
                     <option value=".matic">.matic</option>
-                  </select>
+                  </SelectField>
                   <Input id="prof-ens" {...profileForm.register('ensName')} />
                 </div>
               </div>

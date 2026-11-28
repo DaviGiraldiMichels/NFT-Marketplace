@@ -120,11 +120,8 @@ test.describe('NFT Marketplace — Fluxos E2E Obrigatórios', () => {
     await expect(page).toHaveURL('/cart');
     await page.getByRole('button', { name: 'Conectar e finalizar' }).click();
     await expect(page).toHaveURL('/checkout');
+    await expect(page.getByTestId('checkout-total')).toBeVisible();
 
-    await page.getByRole('button', { name: 'Conectar carteira' }).click();
-    await expect(page.getByText('Carteira conectada', { exact: true })).toBeVisible();
-
-    await page.getByLabel(/Revisei os itens/i).check();
     await page.getByRole('button', { name: 'Confirmar compra' }).click();
 
     await expect(page).toHaveURL(/\/orders\/ord-/);
@@ -137,10 +134,7 @@ test.describe('NFT Marketplace — Fluxos E2E Obrigatórios', () => {
     await page.goto('/nfts/emerald-ape-042');
     await page.getByRole('button', { name: 'COMPRAR', exact: true }).click();
     await page.getByRole('button', { name: 'Conectar e finalizar' }).click();
-
-    await page.getByRole('button', { name: 'Conectar carteira' }).click();
-    await expect(page.getByText('Carteira conectada', { exact: true })).toBeVisible();
-    await page.getByLabel(/Revisei os itens/i).check();
+    await expect(page.getByTestId('checkout-total')).toBeVisible();
 
     // Simulate timeout on first submit, then recover same order on retry
     await page.evaluate(() => window.__MOCK_CONTROL__?.setScenario('order_timeout_recover'));

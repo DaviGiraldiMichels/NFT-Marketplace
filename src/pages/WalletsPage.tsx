@@ -7,6 +7,7 @@ import type { Wallet } from '@/api/contracts';
 import { AccountLayout } from '@/components/layout/AccountLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { SelectField } from '@/components/ui/select-field';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSaveWallet, useWallets } from '@/queries/useAccount';
 
@@ -121,15 +122,11 @@ function WalletSlotForm({
           <label htmlFor={`${slot}-network`} className="mb-1 block text-xs text-[#f5f1eb]">
             Rede <span className="text-[#f87171]">*</span>
           </label>
-          <select
-            id={`${slot}-network`}
-            {...form.register('network')}
-            className="h-10 w-full rounded-[6px] border border-[#3f2319] bg-[#1a100c] px-3 text-sm text-[#f5f1eb]"
-          >
+          <SelectField id={`${slot}-network`} {...form.register('network')}>
             <option value="ethereum">Ethereum</option>
             <option value="polygon">Polygon</option>
             <option value="solana">Solana</option>
-          </select>
+          </SelectField>
         </div>
 
         <div>
@@ -168,15 +165,11 @@ function WalletSlotForm({
           <label htmlFor={`${slot}-provider`} className="mb-1 block text-xs text-[#f5f1eb]">
             Tipo de carteira <span className="text-[#f87171]">*</span>
           </label>
-          <select
-            id={`${slot}-provider`}
-            {...form.register('provider')}
-            className="h-10 w-full rounded-[6px] border border-[#3f2319] bg-[#1a100c] px-3 text-sm text-[#f5f1eb]"
-          >
+          <SelectField id={`${slot}-provider`} {...form.register('provider')}>
             <option value="metamask">MetaMask</option>
             <option value="walletconnect">WalletConnect</option>
             <option value="coinbase">Coinbase Wallet</option>
-          </select>
+          </SelectField>
         </div>
 
         <div>
@@ -200,16 +193,12 @@ function WalletSlotForm({
           <label htmlFor={`${slot}-ensName`} className="mb-1 block text-xs text-[#f5f1eb]">
             Nome ENS <span className="text-[#f87171]">*</span>
           </label>
-          <div className="flex gap-2">
-            <select
-              aria-label="TLD ENS"
-              {...form.register('ensTld')}
-              className="h-10 rounded-[6px] border border-[#3f2319] bg-[#1a100c] px-2 text-xs text-[#f5f1eb]"
-            >
+          <div className="grid grid-cols-[96px_1fr] gap-2">
+            <SelectField aria-label="TLD ENS" {...form.register('ensTld')} className="text-xs">
               <option value=".eth">.eth</option>
               <option value=".sol">.sol</option>
               <option value=".matic">.matic</option>
-            </select>
+            </SelectField>
             <Input id={`${slot}-ensName`} {...form.register('ensName')} />
           </div>
         </div>
