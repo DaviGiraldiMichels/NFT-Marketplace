@@ -347,29 +347,7 @@ export function HomePage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  updateFilters({ q: searchInput.trim() || undefined });
-                }}
-                className="hidden md:flex items-center gap-1"
-              >
-                <div className="relative">
-                  {searchInput && (
-                    <button
-                      type="button"
-                      aria-label="Limpar busca"
-                      onClick={() => {
-                        setSearchInput('');
-                        updateFilters({ q: undefined });
-                      }}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9a8268] hover:text-[#f5f1eb] cursor-pointer"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </div>
-              </form>
+              
 
               <label className="flex items-center gap-2 text-xs text-[#cfb28c]">
                 <span className="shrink-0">Ordenar por:</span>
