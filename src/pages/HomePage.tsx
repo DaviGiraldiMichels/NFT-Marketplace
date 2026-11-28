@@ -355,13 +355,6 @@ export function HomePage() {
                 className="hidden md:flex items-center gap-1"
               >
                 <div className="relative">
-                  <Input
-                    value={searchInput}
-                    onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="Buscar NFT..."
-                    aria-label="Buscar no catálogo"
-                    className="h-9 w-44 pr-8 text-xs"
-                  />
                   {searchInput && (
                     <button
                       type="button"
