@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-11-27T23:06:35.144Z",
+  "nodeVersion": "v24.20.0",
+  "runsPerPair": 3,
+  "results": {
+    "home_mobile": {
+      "runs": [
+        {
+          "performance": 47,
+          "accessibility": 95,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3973,
+          "cls": 0.0015,
+          "tbtMs": 1393
+        },
+        {
+          "performance": 80,
+          "accessibility": 95,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3063,
+          "cls": 0,
+          "tbtMs": 375
+        },
+        {
+          "performance": 80,
+          "accessibility": 95,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3064,
+          "cls": 0,
+          "tbtMs": 364
+        }
+      ],
+      "median": {
+        "performance": 80,
+        "accessibility": 95,
+        "bestPractices": 96,
+        "seo": 92,
+        "lcpMs": 3064,
+        "cls": 0,
+        "tbtMs": 375
+      }
+    },
+    "home_desktop": {
+      "runs": [
+        {
+          "performance": 63,
+          "accessibility": 97,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3023,
+          "cls": 0.0123,
+          "tbtMs": 161
+        },
+        {
+          "performance": 50,
+          "accessibility": 97,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3049,
+          "cls": 0.0123,
+          "tbtMs": 387
+        },
+        {
+          "performance": 59,
+          "accessibility": 97,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3037,
+          "cls": 0.0123,
+          "tbtMs": 233
+        }
+      ],
+      "median": {
+        "performance": 59,
+        "accessibility": 97,
+        "bestPractices": 96,
+        "seo": 92,
+        "lcpMs": 3037,
+        "cls": 0.0123,
+        "tbtMs": 233
+      }
+    },
+    "detail_mobile": {
+      "runs": [
+        {
+          "performance": 71,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3294,
+          "cls": 0,
+          "tbtMs": 643
+        },
+        {
+          "performance": 57,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3406,
+          "cls": 0,
+          "tbtMs": 823
+        },
+        {
+          "performance": 65,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3591,
+          "cls": 0,
+          "tbtMs": 884
+        }
+      ],
+      "median": {
+        "performance": 65,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 92,
+        "lcpMs": 3406,
+        "cls": 0,
+        "tbtMs": 823
+      }
+    },
+    "detail_desktop": {
+      "runs": [
+        {
+          "performance": 43,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3294,
+          "cls": 0.1146,
+          "tbtMs": 474
+        },
+        {
+          "performance": 59,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3266,
+          "cls": 0.1146,
+          "tbtMs": 178
+        },
+        {
+          "performance": 53,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 92,
+          "lcpMs": 3244,
+          "cls": 0.1146,
+          "tbtMs": 276
+        }
+      ],
+      "median": {
+        "performance": 53,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 92,
+        "lcpMs": 3266,
+        "cls": 0.1146,
+        "tbtMs": 276
+      }
+    }
+  }
+}

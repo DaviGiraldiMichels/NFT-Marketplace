@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-background: #140d0a;
+  --color-surface: #1d120e;
+  --color-surface-card: #241612;
+  --color-surface-dark: #38220f;
+  --color-surface-elevated: #2c1b15;
+  --color-border: #3f2319;
+  --color-border-soft: #55321f;
+
+  --color-foreground: #f5f1eb;
+  --color-text-primary: #f7f3ec;
+  --color-text-secondary: #cfb28c;
+  --color-secondary: #b39463;
+  --color-text-accent: #e89b55;
+
+  --color-primary: #d28a4c;
+  --color-primary-hover: #e89b55;
+  --color-ink: #140d0a;
+
+  --color-success: #4ade80;
+  --color-warning: #f59e0b;
+  --color-danger: #f87171;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-mono);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    scroll-padding-bottom: 96px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #140d0a;
+    color: #f5f1eb;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e89b55;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes kurio-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #241612 25%,
+    #38220f 50%,
+    #241612 75%
+  );
+  background-size: 200% 100%;
+  animation: kurio-shimmer 1.5s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer {
+    animation: none;
+    background: #241612;
+  }
+}
