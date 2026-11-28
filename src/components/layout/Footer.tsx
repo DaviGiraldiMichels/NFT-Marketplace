@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
+import { BellRing, ShieldCheck, Sparkles } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScenarioPanel } from '@/components/layout/ScenarioPanel';
@@ -8,17 +8,12 @@ import { ScenarioPanel } from '@/components/layout/ScenarioPanel';
 export function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
-  const handleOutOfScope = (label: string) => {
-    toast.info(`${label} fora do escopo`, {
-      description: 'Página institucional/suporte não incluída no escopo do desafio.',
-    });
+  const handleOutOfScope = () => {
+    // Seção institucional/suporte fora do escopo do desafio
   };
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.info('Inscrição simulada fora do escopo', {
-      description: 'Alertas de lançamento editoriais não fazem parte da entrega.',
-    });
     setNewsletterEmail('');
   };
 
@@ -27,8 +22,8 @@ export function Footer() {
       <div className="mx-auto max-w-[1200px] px-4 py-12 lg:px-0">
         <div className="grid grid-cols-1 gap-8 border-b border-[#3f2319] pb-10 md:grid-cols-4">
           <div className="space-y-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#d28a4c] text-lg font-bold text-[#140d0a]">
-              W
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#d28a4c] text-[#140d0a]">
+              <ShieldCheck className="h-6 w-6" aria-hidden="true" />
             </div>
             <h3 className="text-base font-bold text-[#f5f1eb]">Segurança da carteira</h3>
             <p className="text-xs leading-5 text-[#cfb28c]">
@@ -36,8 +31,8 @@ export function Footer() {
             </p>
           </div>
           <div className="space-y-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#d28a4c] text-lg font-bold text-[#140d0a]">
-              C
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#d28a4c] text-[#140d0a]">
+              <Sparkles className="h-6 w-6" aria-hidden="true" />
             </div>
             <h3 className="text-base font-bold text-[#f5f1eb]">Criadores em destaque</h3>
             <p className="text-xs leading-5 text-[#cfb28c]">
@@ -45,8 +40,8 @@ export function Footer() {
             </p>
           </div>
           <div className="space-y-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#d28a4c] text-lg font-bold text-[#140d0a]">
-              D
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#d28a4c] text-[#140d0a]">
+              <BellRing className="h-6 w-6" aria-hidden="true" />
             </div>
             <h3 className="text-base font-bold text-[#f5f1eb]">Alertas de lançamentos</h3>
             <p className="text-xs leading-5 text-[#cfb28c]">
@@ -115,7 +110,8 @@ export function Footer() {
                 <li key={item}>
                   <button
                     type="button"
-                    onClick={() => handleOutOfScope(item)}
+                    title="Fora do escopo do desafio"
+                    onClick={handleOutOfScope}
                     className="hover:text-[#e89b55] cursor-pointer"
                   >
                     {item}

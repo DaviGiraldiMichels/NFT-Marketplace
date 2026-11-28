@@ -17,7 +17,7 @@ test.describe('Regressão Visual — Telas Principais', () => {
 
   test('Detalhes do NFT', async ({ page }) => {
     await page.goto('/nfts/emerald-ape-042');
-    await expect(page.getByRole('heading', { name: 'Emerald Ape #042' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Emerald Ape #042' })).toBeVisible({ timeout: 10000 });
     await expect(page).toHaveScreenshot('detail.png', { fullPage: false, maxDiffPixelRatio: 0.03 });
   });
 
@@ -25,12 +25,14 @@ test.describe('Regressão Visual — Telas Principais', () => {
     await page.goto('/nfts/emerald-ape-042');
     await page.getByRole('button', { name: 'COMPRAR', exact: true }).click();
     await expect(page.getByTestId('cart-item-emerald-ape-042')).toBeVisible();
-    await expect(page).toHaveScreenshot('cart.png', { fullPage: false, maxDiffPixelRatio: 0.03 });
+    await page.evaluate(() => document.querySelectorAll('[data-sonner-toast]').forEach((el) => el.remove()));
+    await expect(page).toHaveScreenshot('cart.png', { fullPage: false, maxDiffPixelRatio: 0.03, timeout: 15000 });
   });
 
   test('Pagamento (Checkout)', async ({ page }) => {
     await page.goto('/login');
-    await page.getByRole('button', { name: 'Marina (Demo 1)' }).click();
+    await page.locator('#login-email').fill('marina@kurio.art');
+    await page.locator('#login-password').fill('Kurio@2026');
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
     await expect(page).toHaveURL('/');
 

@@ -9,7 +9,8 @@ async function resetMocks(page: Page) {
 
 async function loginAsMarina(page: Page) {
   await page.goto('/login');
-  await page.getByRole('button', { name: 'Marina (Demo 1)' }).click();
+  await page.locator('#login-email').fill('marina@kurio.art');
+  await page.locator('#login-password').fill('Kurio@2026');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page).toHaveURL('/');
 }
@@ -18,7 +19,7 @@ test.describe('NFT Marketplace — Fluxos E2E Obrigatórios', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await resetMocks(page);
-    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.getByRole('banner')).toBeVisible();
   });
 
   test('1. Busca, filtros combinados, ordenação, paginação e histórico', async ({ page }) => {
@@ -50,6 +51,7 @@ test.describe('NFT Marketplace — Fluxos E2E Obrigatórios', () => {
     await page.locator('#reg-username').fill('novocolecionador');
     await page.locator('#reg-email').fill('novo@kurio.art');
     await page.locator('#reg-password').fill('Senha@123');
+    await page.locator('#reg-confirm').fill('Senha@123');
     await page.getByRole('button', { name: 'Criar conta' }).click();
     await expect(page).toHaveURL('/');
 
@@ -59,7 +61,8 @@ test.describe('NFT Marketplace — Fluxos E2E Obrigatórios', () => {
     await expect(page).toHaveURL(/\/login/);
 
     // Switch user to Lucas
-    await page.getByRole('button', { name: 'Lucas (Demo 2)' }).click();
+    await page.locator('#login-email').fill('lucas@kurio.art');
+    await page.locator('#login-password').fill('Collector@123');
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
     await expect(page).toHaveURL('/profile');
     await expect(page.locator('#prof-email')).toHaveValue('lucas@kurio.art');

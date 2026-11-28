@@ -93,11 +93,13 @@ export const nftHandlers = [
       networkCounts.set(n.network, (networkCounts.get(n.network) ?? 0) + 1);
     }
 
-    const categories = (Object.keys(CATEGORY_LABELS) as Array<NftItem['category']>).map((key) => ({
-      key,
-      label: CATEGORY_LABELS[key],
-      count: categoryCounts.get(key) ?? 0,
-    }));
+    const categories = (Object.keys(CATEGORY_LABELS) as Array<NftItem['category']>)
+      .map((key) => ({
+        key,
+        label: CATEGORY_LABELS[key],
+        count: categoryCounts.get(key) ?? 0,
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
 
     const networks: Array<{ key: BlockchainNetwork; label: string; count: number }> = [
       { key: 'ethereum', label: 'Ethereum', count: networkCounts.get('ethereum') ?? 0 },

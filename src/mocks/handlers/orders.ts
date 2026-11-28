@@ -182,6 +182,8 @@ export const orderHandlers = [
 
     saveDb(db);
 
+    const isTimeoutRecover = db.scenario === 'order_timeout_recover';
+
     // Async transition for pending orders via Socket.IO (scheduled even if gateway times out)
     if (order.status === 'pending') {
       const targetOutcome = outcome === 'pending_then_decline' ? 'declined' : 'confirmed';
@@ -216,14 +218,14 @@ export const orderHandlers = [
             declineReason: target.declineReason,
           },
         });
-      }, 900);
+      }, isTimeoutRecover ? 2200 : 900);
     }
 
     // Timeout simulation: order is saved in DB, but first request times out so client retries with same Idempotency-Key
-    if (db.scenario === 'order_timeout_recover') {
+    if (isTimeoutRecover) {
       db.scenario = 'default';
       saveDb(db);
-      await delay(500);
+      await delay(400);
       return apiError(504, 'TRANSIENT_ERROR', 'Tempo limite excedido ao aguardar gateway. Tente reenviar.');
     }
 

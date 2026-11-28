@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import { Heart, LogIn, LogOut, Search, ShoppingCart, User as UserIcon, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { AuthModal } from '@/components/auth/AuthModal';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -16,6 +17,7 @@ export function Header() {
   const logout = useLogout();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const cartCount = cart?.items.reduce((acc, item) => acc + item.quantity, 0) ?? 0;
   const isMarketFlow =
@@ -26,10 +28,8 @@ export function Header() {
 
   const isHome = location.pathname === '/';
 
-  const handleOutOfScope = (label: string) => {
-    toast.info(`${label} fora do escopo`, {
-      description: 'Esta seção editorial/auxiliar não faz parte da entrega deste desafio.',
-    });
+  const handleOutOfScope = () => {
+    // Seção fora do escopo do desafio: não executa ação simulada nem exibe toast
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -66,6 +66,10 @@ export function Header() {
           <Link
             to="/"
             search={{ tab: 'all', page: 1 }}
+            hash="catalogo"
+            onClick={() => {
+              document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className={`relative py-5 text-base transition-colors ${
               isMarketFlow ? 'font-bold text-[#e89b55]' : 'font-normal text-[#f5f1eb] hover:text-[#e89b55]'
             }`}
@@ -77,14 +81,16 @@ export function Header() {
           </Link>
           <button
             type="button"
-            onClick={() => handleOutOfScope('Criadores')}
+            title="Fora do escopo do desafio"
+            onClick={handleOutOfScope}
             className="py-5 text-base font-normal text-[#f5f1eb] hover:text-[#e89b55] transition-colors cursor-pointer"
           >
             Criadores
           </button>
           <button
             type="button"
-            onClick={() => handleOutOfScope('Aprenda')}
+            title="Fora do escopo do desafio"
+            onClick={handleOutOfScope}
             className="py-5 text-base font-normal text-[#f5f1eb] hover:text-[#e89b55] transition-colors cursor-pointer"
           >
             Aprenda
@@ -156,15 +162,15 @@ export function Header() {
               </Button>
             </div>
           ) : (
-            <Button asChild size="sm" className="h-9 px-4 text-sm font-bold">
-              <Link to="/login" search={{ redirect: location.href }}>
-                <LogIn className="h-4 w-4" />
-                Entrar
-              </Link>
+            <Button type="button" size="sm" onClick={() => setAuthModalOpen(true)} className="h-9 px-4 text-sm font-bold">
+              <LogIn className="h-4 w-4" />
+              Entrar
             </Button>
           )}
         </div>
       </div>
+
+      <AuthModal open={authModalOpen} onOpenChange={setAuthModalOpen} initialMode="login" />
 
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
         <DialogContent>

@@ -8,10 +8,8 @@ export function AccountLayout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const logout = useLogout();
 
-  const handleOutOfScope = (label: string) => {
-    toast.info(`${label} fora do escopo`, {
-      description: 'Esta seção auxiliar não faz parte da entrega deste desafio.',
-    });
+  const handleOutOfScope = () => {
+    // Seção auxiliar fora do escopo do desafio
   };
 
   const navItems = [
@@ -50,7 +48,8 @@ export function AccountLayout({ children }: { children: React.ReactNode }) {
               <button
                 key={label}
                 type="button"
-                onClick={() => handleOutOfScope(label)}
+                title="Fora do escopo do desafio"
+                onClick={handleOutOfScope}
                 className="flex w-full items-center gap-3 rounded-[6px] px-3 py-2.5 text-left text-sm text-[#9a8268] hover:bg-[#1a100c]/40 hover:text-[#cfb28c] cursor-pointer"
               >
                 <ShieldAlert className="h-4 w-4 shrink-0" />

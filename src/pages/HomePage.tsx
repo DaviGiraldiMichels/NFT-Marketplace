@@ -36,8 +36,8 @@ const HERO_SLIDES = [
 ];
 
 export function HomePage() {
-  const search = useSearch({ from: '/' });
-  const navigate = useNavigate({ from: '/' });
+  const search = useSearch({ strict: false }) as NftListParams;
+  const navigate = useNavigate();
 
   const [heroIndex, setHeroIndex] = useState(0);
   const [searchInput, setSearchInput] = useState(search.q ?? '');
@@ -66,6 +66,7 @@ export function HomePage() {
 
   const updateFilters = (patch: Partial<NftListParams>, resetPage = true) => {
     void navigate({
+      to: '/',
       search: (prev) => ({
         ...prev,
         ...patch,
@@ -79,6 +80,7 @@ export function HomePage() {
     setMinPriceInput('0.02');
     setMaxPriceInput('12.30');
     void navigate({
+      to: '/',
       search: { tab: 'all', sort: 'recent', page: 1 },
     });
   };
@@ -204,18 +206,6 @@ export function HomePage() {
             );
           })}
         </ul>
-      </div>
-
-      <div className="border-t border-[#3f2319] pt-4">
-        <label className="flex items-center gap-2 text-xs text-[#cfb28c] cursor-pointer">
-          <input
-            type="checkbox"
-            checked={Boolean(search.inStockOnly)}
-            onChange={(e) => updateFilters({ inStockOnly: e.target.checked ? true : undefined })}
-            className="h-4 w-4 accent-[#d28a4c]"
-          />
-          Somente disponíveis em estoque
-        </label>
       </div>
     </div>
   );
@@ -535,6 +525,141 @@ export function HomePage() {
               )}
             </>
           )}
+        </div>
+      </section>
+
+      {/* Banners Promocionais */}
+      <section aria-label="Coleções em destaque" className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[10px] border border-[#3f2319] bg-[#241612] sm:grid-cols-[200px_1fr]">
+          <img
+            src="/assets/nfts/emerald-ape.webp"
+            alt="Lançamentos gênesis de edição limitada"
+            width={200}
+            height={220}
+            loading="lazy"
+            className="h-52 w-full object-cover sm:h-full"
+          />
+          <div className="flex flex-col justify-center space-y-3 p-6 text-right sm:items-end">
+            <h2 className="text-base font-bold leading-snug text-[#f5f1eb]">
+              Lançamentos gênesis de edição limitada
+            </h2>
+            <p className="text-xs leading-5 text-[#cfb28c]">
+              Colecione edições escassas diretamente dos criadores antes da revelação pública.
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => {
+                updateFilters({ tab: 'new', category: undefined });
+                document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              Explorar →
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 overflow-hidden rounded-[10px] border border-[#3f2319] bg-[#241612] sm:grid-cols-[200px_1fr]">
+          <img
+            src="/assets/nfts/neon-vessel.webp"
+            alt="Arte digital selecionada e muito mais"
+            width={200}
+            height={220}
+            loading="lazy"
+            className="h-52 w-full object-cover sm:h-full"
+          />
+          <div className="flex flex-col justify-center space-y-3 p-6 text-right sm:items-end">
+            <h2 className="text-base font-bold leading-snug text-[#f5f1eb]">
+              Arte digital selecionada e muito mais
+            </h2>
+            <p className="text-xs leading-5 text-[#cfb28c]">
+              Explore novos artistas, coleções verificadas e obras digitais que definem a cultura on-chain.
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => {
+                updateFilters({ tab: 'all', category: 'arte-digital' });
+                document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              Explorar →
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Diário da Cunhagem */}
+      <section aria-label="Diário da Cunhagem" className="mt-16 space-y-8">
+        <div className="space-y-2 text-center">
+          <h2 className="text-2xl font-bold text-[#f5f1eb]">Diário da Cunhagem</h2>
+          <p className="text-xs text-[#cfb28c]">
+            Histórias, guias e insights para colecionadores sobre o universo da propriedade digital.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              date: '12 de setembro',
+              readTime: 'Leitura de 6 min',
+              title: 'Como funciona a propriedade de NFTs',
+              excerpt: 'Aprenda a colecionar, negociar e verificar ativos digitais.',
+              image: '/assets/nfts/neon-vessel.webp',
+            },
+            {
+              date: '13 de setembro',
+              readTime: 'Leitura de 2 min',
+              title: '10 artistas digitais para acompanhar',
+              excerpt: 'Conheça criadores que moldam a cultura digital.',
+              image: '/assets/nfts/emerald-ape.webp',
+            },
+            {
+              date: '15 de setembro',
+              readTime: 'Leitura de 3 min',
+              title: 'Raridade, atributos e procedência',
+              excerpt: 'Entenda raridade, procedência, direitos autorais e utilidade.',
+              image: '/assets/nfts/sage-nomad.webp',
+            },
+            {
+              date: '15 de setembro',
+              readTime: 'Leitura de 2 min',
+              title: 'Como proteger sua carteira',
+              excerpt: 'Proteja sua carteira, seus ativos e sua identidade.',
+              image: '/assets/nfts/golden-beat.webp',
+            },
+          ].map((post) => (
+            <article
+              key={post.title}
+              className="flex flex-col overflow-hidden rounded-[10px] border border-[#3f2319] bg-[#241612]"
+            >
+              <img
+                src={post.image}
+                alt={post.title}
+                width={280}
+                height={240}
+                loading="lazy"
+                className="aspect-[4/3.5] w-full object-cover"
+              />
+              <div className="flex flex-1 flex-col justify-between space-y-3 p-4">
+                <div className="space-y-2">
+                  <p className="text-[11px] text-[#cfb28c]">
+                    {post.date} | {post.readTime}
+                  </p>
+                  <h3 className="text-sm font-bold leading-snug text-[#f5f1eb]">{post.title}</h3>
+                  <p className="text-xs leading-5 text-[#cfb28c]">{post.excerpt}</p>
+                </div>
+                <button
+                  type="button"
+                  title="Artigo editorial fora do escopo"
+                  onClick={() => {}}
+                  className="w-fit text-xs font-bold text-[#e89b55] hover:underline cursor-pointer"
+                >
+                  Ler mais →
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

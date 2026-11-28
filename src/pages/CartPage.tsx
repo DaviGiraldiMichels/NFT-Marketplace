@@ -2,6 +2,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { AlertTriangle, Minus, Plus, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { ApiClientError } from '@/api/client';
+import { NftCard } from '@/components/nft/NftCard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -14,11 +15,13 @@ import {
   useRemoveCoupon,
   useUpdateCartItem,
 } from '@/queries/useCart';
+import { useNftCatalog } from '@/queries/useCatalog';
 
 export function CartPage() {
   const navigate = useNavigate();
   const { data: session } = useSession();
   const { data: cart, isLoading, isError, refetch } = useCart();
+  const { data: recommendedCatalog } = useNftCatalog({ page: 1, pageSize: 5, sort: 'popular' });
   const updateItem = useUpdateCartItem();
   const removeItem = useRemoveCartItem();
   const applyCoupon = useApplyCoupon();
@@ -211,7 +214,7 @@ export function CartPage() {
                   id="coupon-input"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
-                  placeholder="KURIO10 ou VIP20"
+                  placeholder="Digite o código promocional..."
                   aria-invalid={Boolean(couponError)}
                   className="h-9 text-xs"
                 />
@@ -289,6 +292,19 @@ export function CartPage() {
             </div>
           </aside>
         </div>
+      )}
+
+      {recommendedCatalog?.items && recommendedCatalog.items.length > 0 && (
+        <section aria-label="Colecionadores também viram" className="mt-16">
+          <h2 className="mb-6 border-b border-[#3f2319] pb-3 text-lg font-bold text-[#f5f1eb]">
+            Colecionadores também viram
+          </h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {recommendedCatalog.items.map((nft) => (
+              <NftCard key={nft.id} nft={nft} />
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

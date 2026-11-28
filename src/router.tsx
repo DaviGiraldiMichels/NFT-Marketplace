@@ -80,7 +80,7 @@ function RootComponent() {
       <div aria-live="polite" className="sr-only">
         {liveMessage}
       </div>
-      <Toaster theme="dark" position="top-right" richColors />
+      <Toaster theme="dark" position="bottom-right" mobileOffset={{ bottom: 76 }} richColors />
     </div>
   );
 }
